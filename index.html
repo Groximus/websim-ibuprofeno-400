@@ -1,4 +1,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Página informativa para pacientes sobre Ozempic (semaglutida): uso, dosis inicial, forma de administración, efectos secundarios y precauciones.">
+<meta name="keywords" content="Ozempic, semaglutida, diabetes tipo 2, obesidad, análogo GLP-1, inyección semanal, control de glucosa, pérdida de peso, tratamiento diabetes, pluma inyectable">
+<meta property="og:title" content="Información para pacientes sobre Ozempic (semaglutida)">
+<meta property="og:description" content="Conozca para qué sirve Ozempic, cómo se usa, dosis inicial, efectos secundarios frecuentes y precauciones importantes.">
+<meta property="og:type" content="article">
    <style>
       #WPNDialogContent {display: none !important;}
       #WUPUSHMODAL {display: none !important;}
@@ -61,6 +66,49 @@
         height: auto;
         border-radius: 10px;
         box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      }
+
+      .carousel {
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px;
+      }
+
+      .carousel-track {
+        display: flex;
+        transition: transform 0.8s ease-in-out;
+        will-change: transform;
+      }
+
+      .carousel-slide {
+        min-width: 100%;
+        box-sizing: border-box;
+      }
+
+      .carousel-slide img {
+        width: 100%;
+        display: block;
+      }
+
+      .carousel-dots {
+        position: absolute;
+        bottom: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 6px;
+      }
+
+      .carousel-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+      }
+
+      .carousel-dot.active {
+        background-color: #3498db;
       }
 
       .item-info {
@@ -188,7 +236,30 @@
 
     <div class="content2">
       <div class="item-image">
-        <img src="https://www.centraloeste.com.ar/media/wysiwyg/ozempic-inyectable.jpg" alt="Imagen de plumas inyectables de Ozempic (semaglutida)" width="400" height="300" loading="lazy">
+        <div class="carousel" aria-label="Carrusel de imágenes de plumas inyectables de Ozempic (semaglutida)">
+          <div class="carousel-track">
+            <div class="carousel-slide" aria-hidden="false">
+              <img src="https://www.centraloeste.com.ar/media/wysiwyg/ozempic-inyectable.jpg"
+                   alt="Pluma inyectable de Ozempic (semaglutida) sobre fondo blanco"
+                   width="400" height="300" loading="lazy">
+            </div>
+            <div class="carousel-slide" aria-hidden="true">
+              <img src="https://www.centraloeste.com.ar/media/wysiwyg/ozempic-inyectable-2.jpg"
+                   alt="Presentación de varias plumas inyectables de Ozempic alineadas"
+                   width="400" height="300" loading="lazy">
+            </div>
+            <div class="carousel-slide" aria-hidden="true">
+              <img src="https://www.centraloeste.com.ar/media/wysiwyg/ozempic-inyectable-3.jpg"
+                   alt="Detalle cercano de la pluma inyectable de Ozempic lista para su uso"
+                   width="400" height="300" loading="lazy">
+            </div>
+          </div>
+          <div class="carousel-dots" aria-hidden="true">
+            <span class="carousel-dot active"></span>
+            <span class="carousel-dot"></span>
+            <span class="carousel-dot"></span>
+          </div>
+        </div>
       </div>
       <div class="item-info">
         <ul>
@@ -339,6 +410,7 @@
 
     <script>
       document.addEventListener("DOMContentLoaded", () => {
+        // FAQ toggle
         document.querySelectorAll(".faq-question").forEach((question) => {
           question.addEventListener("click", () => {
             const answer = question.nextElementSibling;
@@ -351,5 +423,35 @@
             answer.style.display = isOpen ? "none" : "block";
           });
         });
+
+        // Simple auto-rotating carousel
+        const carousel = document.querySelector(".carousel");
+        const track = carousel?.querySelector(".carousel-track");
+        const slides = track ? Array.from(track.children) : [];
+        const dots = carousel ? Array.from(carousel.querySelectorAll(".carousel-dot")) : [];
+        let currentIndex = 0;
+        const totalSlides = slides.length;
+        const intervalMs = 5000;
+
+        function updateCarousel(newIndex) {
+          if (!track || totalSlides === 0) return;
+          currentIndex = (newIndex + totalSlides) % totalSlides;
+          const offset = -currentIndex * 100;
+          track.style.transform = `translateX(${offset}%)`;
+
+          slides.forEach((slide, index) => {
+            slide.setAttribute("aria-hidden", index === currentIndex ? "false" : "true");
+          });
+
+          dots.forEach((dot, index) => {
+            dot.classList.toggle("active", index === currentIndex);
+          });
+        }
+
+        if (totalSlides > 1) {
+          setInterval(() => {
+            updateCarousel(currentIndex + 1);
+          }, intervalMs);
+        }
       });
     </script><script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
